@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "boom_flying_entities",
+  "version": "${version}",
+  "name": "BoomFlyingEntities",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/boom_flying_entities/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "ru.quickliker.boom_flying_entities.client.BoomFlyingEntitiesDataGenerator"
+    ],
+    "client": [
+      "ru.quickliker.boom_flying_entities.client.BoomFlyingEntitiesClient"
+    ],
+    "main": [
+      "ru.quickliker.boom_flying_entities.BoomFlyingEntities"
+    ]
+  },
+  "mixins": [
+    "boom_flying_entities.mixins.json",
+    {
+      "config": "boom_flying_entities.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
