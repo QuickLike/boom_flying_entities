@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LightningEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -66,6 +67,7 @@ public class BoomFlyingEntities implements ModInitializer {
             if (world.isClient()) return ActionResult.PASS;
             if (!(entity instanceof LivingEntity living)) return ActionResult.PASS;
             if (living instanceof PlayerEntity) return ActionResult.PASS;
+            if (living instanceof VillagerEntity) return ActionResult.PASS;
 
             // если уже в очереди — не добавляем повторно
             if (pendingBooms.containsKey(living)) {
