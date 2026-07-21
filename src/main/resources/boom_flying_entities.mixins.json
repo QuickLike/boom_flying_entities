@@ -4,6 +4,12 @@
   "package": "ru.quickliker.boom_flying_entities.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "EnderDragonEntityMixin",
+    "VexEntityMixin",
+    "DrownedEntityMixin",
+    "CreeperEntityMixin",
+    "VillagerExplosionMixin",
+    "PillagerEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

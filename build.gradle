@@ -14,7 +14,7 @@ loom {
     splitEnvironmentSourceSets()
 
     mods {
-        "chat" {
+        "boom_flying_entities" {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }

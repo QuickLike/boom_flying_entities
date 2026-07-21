@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LightningEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.boss.dragon.EnderDragonEntity;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.command.CommandManager;
@@ -14,6 +15,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.world.World;
+import ru.quickliker.boom_flying_entities.sound.ModSounds;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -27,10 +29,12 @@ public class BoomFlyingEntities implements ModInitializer {
     /** Очередь казней: сущность -> оставшиеся тики */
     private static final Map<LivingEntity, Integer> pendingBooms = new HashMap<>();
 
-    private static final int BOOM_DELAY_TICKS = 60; // 3 секунды
+    private static final int BOOM_DELAY_TICKS = 120; // 3 секунды
 
     @Override
     public void onInitialize() {
+
+        ModSounds.register();
 
         /* =========================
            КОМАНДЫ
@@ -65,7 +69,7 @@ public class BoomFlyingEntities implements ModInitializer {
 
             if (!boomEnabled) return ActionResult.PASS;
             if (world.isClient()) return ActionResult.PASS;
-            if (!(entity instanceof LivingEntity living)) return ActionResult.PASS;
+            LivingEntity living = (LivingEntity) entity;
             if (living instanceof PlayerEntity) return ActionResult.PASS;
             if (living instanceof VillagerEntity) return ActionResult.PASS;
 
@@ -149,8 +153,8 @@ public class BoomFlyingEntities implements ModInitializer {
                 world.createExplosion(
                         null,
                         x, y, z,
-                        0,
-                        false,
+                        10,
+                        true,
                         World.ExplosionSourceType.NONE
                 );
 

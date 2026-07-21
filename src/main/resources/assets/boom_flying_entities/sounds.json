@@ -1,0 +1,8 @@
+{
+  "creeper_custom": {
+    "subtitle": "subtitles.boom_flying_entities.creeper_custom",
+    "sounds": [
+      "boom_flying_entities:creeper_custom"
+    ]
+  }
+}
